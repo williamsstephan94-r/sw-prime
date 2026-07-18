@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: sw-prime
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sw-prime-db
+          property: connectionString
+
+databases:
+  - name: sw-prime-db
+    plan: free
